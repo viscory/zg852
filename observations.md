@@ -1,3 +1,14 @@
+## 2026-11-28T17:56Z — Found the real re-pin blocker; selection jank addressed
+- Re-captured live identity: v93 with app.js/app.css bytes matching local, so the surviving finding was current. Local repro only failed when the second tap landed under the pin banner: elementFromPoint returned #pinLabel, not #map. Earlier CSS used a descendant selector (#map.pinning .pin-banner) but the banner is a sibling of #map.
+- Fixed with sibling selectors (#map.pinning~.pin-banner and its children, point notice, unbounded hint, tooltip, legend) plus an explicit pointer-events:auto on Cancel. Also made the global #actionStatus pointer-events:none with its action button still clickable, because the new "Pinning Person A" toast itself covered the map and blocked taps.
+- Added a regression that taps directly over the banner label and asserts the stored origin changes and the banner closes.
+- Selection jank: fitMapTo() now skips a desktop re-fit when the whole selection is already comfortably inside the view, avoiding a repaint of tiles and 600 heat cells; renderSelection reuses leg.text instead of recomputing translations. Local PerformanceObserver runs show 0 long tasks for a row selection (three repeats), down from the reported 840ms blocking.
+- SW cache bumped to v94. npm run lint clean; CI=true npm test 220/220.
+## 2026-11-29T09:15Z — QA continued on v93: prior findings fixed, re-pin defect and selection jank persist
+- Drift: doc ETag unchanged W/"bec1286cbf9594f3907640085ec9b648", SW zg852-v92 -> zg852-v93, app.js W/"a089fb64...", css W/"102e5419...". Installed key agrees. All contexts closed via ctx.close().
+- Re-verified FIXED: cleared-start error, library filter copy/reset, mode/Beta selection preservation, shared free-point restoration, all 7 fare/time reconciliations, RTL, 320px legal dialog fit, pinned-start share roundtrip, pinned-start + free-point interplay.
+- STILL PRESENT: re-pinning an already pinned person (verified for A and B) leaves the start unchanged. v93 now shows a misleading transient #actionStatus "Pinning Person A"/"Pinning Person B"; no replacement, no explanatory notice. Secondary: selecting a result still blocks ~840ms across 8 long tasks (max 141ms) on v93.
+- No further defects found in this continuation. No source files changed.
 ## 2026-11-28T05:15Z — Re-pin no longer silently inert
 - Confirmed finding on v92: entering Pin mode for an already pinned start and tapping the map (especially over a heat cell or route line) left the origin unchanged with no feedback. Root cause: interactive Leaflet layers swallow the container click before map.on('click') can run.
 - CSS now disables pointer events on .leaflet-interactive and .leaflet-marker-icon while #map.pinning, so every pin tap reaches the map handler; startPinMode() also announces the active pin in #actionStatus.
