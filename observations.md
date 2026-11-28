@@ -1,3 +1,7 @@
+## 2026-11-28T18:04Z — Live verification of v94 re-pin and selection
+- Re-captured live identity after CI deploy: sw.js CACHE zg852-v94, matching the pushed bundle. Re-ran the repro in a fresh context: re-pinning a start over the banner now changes the stored latitude (22.342 -> 22.403) and closes the banner.
+- Selection measured twice in fresh live contexts with a PerformanceObserver: 4 tasks / 249 ms blocking / 725 ms wall and 5 tasks / 377 ms blocking / 697 ms wall, down from the reported 8 tasks / 840 ms. Local runs with the same observer showed 0 long tasks; the remaining live tasks are small (50-80 ms) and tied to map rendering in the real tile environment.
+- Temporary probe specs removed; no source changes after the v94 push.
 ## 2026-11-28T17:56Z — Found the real re-pin blocker; selection jank addressed
 - Re-captured live identity: v93 with app.js/app.css bytes matching local, so the surviving finding was current. Local repro only failed when the second tap landed under the pin banner: elementFromPoint returned #pinLabel, not #map. Earlier CSS used a descendant selector (#map.pinning .pin-banner) but the banner is a sibling of #map.
 - Fixed with sibling selectors (#map.pinning~.pin-banner and its children, point notice, unbounded hint, tooltip, legend) plus an explicit pointer-events:auto on Cancel. Also made the global #actionStatus pointer-events:none with its action button still clickable, because the new "Pinning Person A" toast itself covered the map and blocked taps.
