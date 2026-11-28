@@ -185,7 +185,20 @@ function mapPadding(){
   return {paddingTopLeft:[MAP_INSET,MOBILE_TOP_INSET],paddingBottomRight:[MAP_INSET,bottom]};
 }
 export function fitMapTo(points){
-  if(points.length){map.fitBounds(points,{...mapPadding(),maxZoom:isMobileLayout()?15:14,animate:false});return;}
+  if(points.length){
+    // Re-fitting an already visible route repaints every tile and heat cell.
+    // Keep the view when the whole selection is comfortably inside it on
+    // desktop; mobile still fits because the route card covers the map.
+    if(!isMobileLayout()&&points.length>1){
+      const bounds=map.getBounds(),inset=bounds.getNorthWest().lat-bounds.getSouthEast().lat;
+      const margin=inset*0.12;
+      const inner=L.latLngBounds(
+        [bounds.getSouth()+margin,bounds.getWest()+margin],
+        [bounds.getNorth()-margin,bounds.getEast()-margin]);
+      if(points.every(point=>inner.contains(point)))return;
+    }
+    map.fitBounds(points,{...mapPadding(),maxZoom:isMobileLayout()?15:14,animate:false});return;
+  }
   map.setView([22.31,114.17],12,{animate:false});
 }
 export function recenterMap(){
@@ -512,7 +525,9 @@ export function renderSelection(r,active=store.activePeople,fit=false){
       // mode (dotted walk, dashed bus, solid rail/ferry/light rail).
       const color=PERSON_COLORS[j%PERSON_COLORS.length];
       L.polyline(leg.coords,{pane:'routePane',color,weight:leg.mode==='walk'?2:4,opacity:leg.mode==='walk'?.7:1,dashArray:dash,className:`route-line route-${leg.mode} route-person-${j}`})
-        .bindTooltip(esc(`${displayName(active[j],j)}: ${legLabel(leg)}`)).addTo(routeLayer);
+        // leg.text is already localized by reconcileDisplayMinutes/rerender;
+        // rebuilding it here duplicates translation work on every selection.
+        .bindTooltip(esc(`${displayName(active[j],j)}: ${leg.text||legLabel(leg)}`)).addTo(routeLayer);
     });
   });
   const pointMarker=L.circleMarker([r.lat,r.lon],{pane:'pointPane',radius:12,color:ACCENT,weight:2,fillColor:ACCENT,fillOpacity:.16,bubblingMouseEvents:true,className:'point-pin'}).addTo(pointLayer);

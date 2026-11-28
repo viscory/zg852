@@ -78,7 +78,8 @@ header{height:var(--header);display:flex;align-items:center;justify-content:spac
 .beta-badge[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--danger-bg)}
 .beta-state{display:inline-block;margin-inline-start:5px;padding:1px 4px;border-radius:var(--r-sm);background:var(--bg);color:var(--subtle);font-size:9px;font-weight:600;letter-spacing:0;text-transform:none}
 .beta-badge[aria-pressed="true"] .beta-state{background:var(--accent);color:#FFFFFF}
-.action-status{position:fixed;top:calc(var(--header) + 10px);left:50%;z-index:var(--z-action-status);transform:translateX(-50%);display:flex;align-items:center;gap:10px;max-width:min(420px,calc(100vw - 24px));padding:8px 12px;border:1px solid var(--accent);border-radius:var(--r-md);background:var(--elevated);color:var(--text);font-size:12px;line-height:1.35;box-shadow:0 8px 24px rgba(80,20,20,.18)}
+.action-status{position:fixed;top:calc(var(--header) + 10px);left:50%;z-index:var(--z-action-status);transform:translateX(-50%);display:flex;align-items:center;gap:10px;max-width:min(420px,calc(100vw - 24px));padding:8px 12px;border:1px solid var(--accent);border-radius:var(--r-md);background:var(--elevated);color:var(--text);font-size:12px;line-height:1.35;box-shadow:0 8px 24px rgba(80,20,20,.18);pointer-events:none}
+.action-status button{pointer-events:auto}
 .action-status[hidden]{display:none!important}
 .action-status:not([hidden]){animation:mobile-toast-in .18s ease-out both}
 .action-undo{flex:none;min-height:24px;padding:2px 8px;border:1px solid var(--accent);border-radius:var(--r-sm);background:transparent;color:var(--accent);font-size:11px;font-weight:700}
@@ -276,9 +277,15 @@ input[type=range]{display:block;width:100%;margin:8px 0 0;accent-color:var(--acc
    click, so show the click affordance instead. Pinning keeps the crosshair. */
 #map{position:absolute;inset:0;cursor:pointer}
 #map.pinning{cursor:crosshair}
-/* A pin tap must reach the map even when it lands on a heat cell, route line
-   or existing marker; those layers otherwise swallow the click. */
-#map.pinning .leaflet-interactive,#map.pinning .leaflet-marker-icon{pointer-events:none!important}
+/* A pin tap must reach the map even when it lands on a heat cell, route line,
+   existing marker, or one of the map's floating overlays. */
+#map.pinning .leaflet-interactive,#map.pinning .leaflet-marker-icon,
+#map.pinning~.pin-banner,#map.pinning~.pin-banner *,
+#map.pinning~.point-notice,#map.pinning~.point-notice *,
+#map.pinning~.unbounded-hint,#map.pinning~.map-tooltip,
+#map.pinning~.legend,#map.pinning~.legend *{pointer-events:none!important}
+/* Keep the explicit Cancel control clickable while the banner ignores taps. */
+#map.pinning~.pin-banner #cancelPin{pointer-events:auto!important}
 .pin-banner{position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:var(--z-banner);display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--elevated);color:var(--text);font-size:12px;box-shadow:0 6px 20px rgba(80,20,20,.14)}
 .pin-banner .avatar{width:22px;height:22px;font-size:9px}
 .point-banner{position:absolute;top:56px;left:50%;transform:translateX(-50%);z-index:var(--z-banner);display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--accent);border-radius:var(--r-md);background:var(--elevated);color:var(--text);font-size:12px;box-shadow:0 6px 20px rgba(80,20,20,.14)}

@@ -135,6 +135,26 @@ test('re-pinning a start replaces it even when the tap lands on a map layer', as
   await expect(page.locator('#pinBanner')).toBeHidden();
 });
 
+test('a pin tap over the pin banner still places the new start', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-net', 'ready');
+  const origin = () => page.evaluate(() => JSON.parse(localStorage.getItem('hkfair.v2.people'))[0].origin);
+  const box = await page.locator('#map').boundingBox();
+
+  await page.locator('.card').first().locator('.pin').click();
+  await page.mouse.click(box.x + box.width * 0.35, box.y + box.height * 0.35);
+  await expect.poll(async () => (await origin())?.source).toBe('pin');
+  const first = await origin();
+
+  // Re-enter pin mode and tap over the banner's label, not the Cancel button.
+  await page.locator('.card').first().locator('.pin').click();
+  await expect(page.locator('#pinBanner')).toBeVisible();
+  const label = await page.locator('#pinLabel').boundingBox();
+  await page.mouse.click(label.x + label.width / 2, label.y + label.height / 2);
+  await expect.poll(async () => (await origin()).lat).not.toBe(first.lat);
+  await expect(page.locator('#pinBanner')).toBeHidden();
+});
+
 test('keyboard focus on a heat cell shows its rating tooltip and blur hides it', async ({ page }) => {
   await openApp(page);
   await search(page);
