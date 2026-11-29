@@ -38,7 +38,7 @@ REPORT = os.path.join(DATA, "build-report.json")
 # Every value comes from config/constants.json, the canonical file shared with
 # the browser bundle. The old walk-neighbour and wait caps are deliberately
 # absent: no timed hop or nearby stop is dropped, and published headways are
-# used in full. Provenance is documented in config/CONSTANTS.md.
+# used in full. Provenance notes live in this builder's comments.
 # ---------------------------------------------------------------------------
 
 C = load_constants()

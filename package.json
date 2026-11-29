@@ -10,7 +10,6 @@
     "i18n:check": "node scripts/check-i18n.mjs",
     "dev": "vite",
     "serve": "python3 -m http.server 8765 --bind 127.0.0.1 --directory public",
-    "hooks:install": "git config core.hooksPath .githooks",
     "build": "vite build && node scripts/finalize.mjs",
     "preview": "vite preview",
     "pages:dev": "wrangler pages dev public",

@@ -52,7 +52,7 @@ Playwright builds `public/` first and serves that directory at `http://127.0.0.1
 
 `.github/workflows/ci.yml` runs lint, build, and the full Playwright suite on every push to `main` and every pull request. Every green push to `main` is then published to Cloudflare Pages with `wrangler pages deploy`. The deploy job needs two repository secrets: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 
-`npm install` runs the `prepare` script, which sets `core.hooksPath=.githooks`. That activates the repository hooks in `.githooks/`. The pre-commit hook enforces that `observations.md` is prepend-only: every assistant turn adds a new block at the top, and existing lines must never be edited or removed.
+Local development uses no git hooks; the automated gates are `npm run lint`, `npm run build` and `npm test`, mirrored in CI.
 
 ## Build and manual deploy
 

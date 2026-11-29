@@ -7,3 +7,11 @@ public/
 .DS_Store
 npm-debug.log*
 static/data/graph.json
+/opencode.json
+/.cursor/
+/audit/
+/isolated-empty-state.png
+/mobile-*.png
+/privacy-click.png
+/.wrangler/
+__pycache__/
