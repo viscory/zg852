@@ -202,5 +202,6 @@
   "legal.title": "法律及項目資訊",
   "results.noFitLightRail": "沒有隻使用輕鐵且符合此容差的區域。請啟用其他交通方式或提高容差。",
   "results.noFitFerry": "沒有隻使用渡輪且符合此容差的區域。請啟用其他交通方式或提高容差。",
-  "search.calculating": "正在計算公平區域…"
+  "search.calculating": "正在計算公平區域…",
+  "map.bandMinutes": "分鐘："
 }

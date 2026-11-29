@@ -202,5 +202,6 @@
   "legal.title": "법률 및 프로젝트 정보",
   "results.noFitLightRail": "경전철만으로 이 허용오차에 맞는 지역이 없습니다. 다른 교통수단을 켜거나 허용오차를 늘리세요.",
   "results.noFitFerry": "페리만으로 이 허용오차에 맞는 지역이 없습니다. 다른 교통수단을 켜거나 허용오차를 늘리세요.",
-  "search.calculating": "공정한 지역을 계산하는 중…"
+  "search.calculating": "공정한 지역을 계산하는 중…",
+  "map.bandMinutes": "분:"
 }

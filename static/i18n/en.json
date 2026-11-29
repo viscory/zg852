@@ -202,5 +202,6 @@
   "legal.title": "Legal and project information",
   "results.noFitLightRail": "No light-rail-only areas fit this tolerance. Enable another mode or increase tolerance.",
   "results.noFitFerry": "No ferry-only areas fit this tolerance. Enable another mode or increase tolerance.",
-  "search.calculating": "Finding fair areas…"
+  "search.calculating": "Finding fair areas…",
+  "map.bandMinutes": "Minutes:"
 }

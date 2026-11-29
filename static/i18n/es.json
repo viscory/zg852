@@ -202,5 +202,6 @@
   "legal.title": "Información legal y del proyecto",
   "results.noFitLightRail": "Ningún área solo de tren ligero se ajusta a esta tolerancia. Active otro modo o aumente la tolerancia.",
   "results.noFitFerry": "Ningún área solo de ferry se ajusta a esta tolerancia. Active otro modo o aumente la tolerancia.",
-  "search.calculating": "Calculando áreas justas…"
+  "search.calculating": "Calculando áreas justas…",
+  "map.bandMinutes": "Minutos:"
 }

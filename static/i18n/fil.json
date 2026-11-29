@@ -202,5 +202,6 @@
   "legal.title": "Impormasyong legal at proyekto",
   "results.noFitLightRail": "Walang lugar na light-rail lamang ang swak sa tolerance na ito. I-enable ang ibang mode o taasan ang tolerance.",
   "results.noFitFerry": "Walang lugar na ferry lamang ang swak sa tolerance na ito. I-enable ang ibang mode o taasan ang tolerance.",
-  "search.calculating": "Kinakalkula ang patas na lugar…"
+  "search.calculating": "Kinakalkula ang patas na lugar…",
+  "map.bandMinutes": "Minuto:"
 }

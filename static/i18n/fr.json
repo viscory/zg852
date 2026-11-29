@@ -202,5 +202,6 @@
   "legal.title": "Informations juridiques et sur le projet",
   "results.noFitLightRail": "Aucune zone en light rail seulement ne correspond à cette tolérance. Activez un autre mode ou augmentez la tolérance.",
   "results.noFitFerry": "Aucune zone en ferry seulement ne correspond à cette tolérance. Activez un autre mode ou augmentez la tolérance.",
-  "search.calculating": "Recherche de zones équitables…"
+  "search.calculating": "Recherche de zones équitables…",
+  "map.bandMinutes": "Minutes :"
 }

@@ -202,5 +202,6 @@
   "legal.title": "法的情報とプロジェクト情報",
   "results.noFitLightRail": "輕軌のみでこの許容範囲に合う地域はありません。別の交通手段を有効にするか、許容範囲を広げてください。",
   "results.noFitFerry": "フェリーのみでこの許容範囲に合う地域はありません。別の交通手段を有効にするか、許容範囲を広げてください。",
-  "search.calculating": "公平なエリアを計算中…"
+  "search.calculating": "公平なエリアを計算中…",
+  "map.bandMinutes": "分："
 }

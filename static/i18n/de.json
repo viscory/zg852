@@ -202,5 +202,6 @@
   "legal.title": "Rechtliche Informationen und Projektinformationen",
   "results.noFitLightRail": "Keine reinen Leichtbahngebiete passen zu dieser Toleranz. Aktivieren Sie einen anderen Modus oder erhöhen Sie die Toleranz.",
   "results.noFitFerry": "Keine reinen Fährgebiete passen zu dieser Toleranz. Aktivieren Sie einen anderen Modus oder erhöhen Sie die Toleranz.",
-  "search.calculating": "Fair berechnen…"
+  "search.calculating": "Fair berechnen…",
+  "map.bandMinutes": "Minuten:"
 }

@@ -202,5 +202,6 @@
   "legal.title": "Informasi hukum dan proyek",
   "results.noFitLightRail": "Tidak ada area khusus light rail yang cocok dengan toleransi ini. Aktifkan moda lain atau naikkan toleransi.",
   "results.noFitFerry": "Tidak ada area khusus ferry yang cocok dengan toleransi ini. Aktifkan moda lain atau naikkan toleransi.",
-  "search.calculating": "Mencari area yang adil…"
+  "search.calculating": "Mencari area yang adil…",
+  "map.bandMinutes": "Menit:"
 }

@@ -714,12 +714,14 @@ test('search results draw a discrete red heatmap instead of a gradient', async (
 test('heat swatches carry the simple absolute thresholds', async ({ page }) => {
   await page.locator('#go').click();
   await expect.poll(() => page.locator('path.heat-cell').count()).toBeGreaterThan(0);
-  const expected = ['<10', '<20', '<30', '<40', '<50', '≥50'];
-  await expect(page.locator('.band-label')).toHaveText(expected);
+  const thresholds = ['≤10', '≤20', '≤30', '≤40', '≤50', '≥50'];
+  await expect(page.locator('.band-label')).toHaveText(thresholds);
+  await expect(page.locator('#heatBandUnit')).toHaveText(EN_CATALOGUE['map.bandMinutes']);
 
   await page.locator('#fairnessToggle [data-fairness="fare"]').click();
   await expect.poll(() => page.locator('path.heat-cell').count()).toBeGreaterThan(0);
-  await expect(page.locator('.band-label')).toHaveText(expected);
+  await expect(page.locator('.band-label')).toHaveText(thresholds);
+  await expect(page.locator('#heatBandUnit')).toHaveText('HK$:');
 });
 
 test('named people, Photon addresses and tolerance cloud work', async ({ page }) => {

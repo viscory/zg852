@@ -1,4 +1,4 @@
-import { LETTERS,VECTOR_KEYS,FAIRNESS_METRICS,activeFairnessMetric,travelTolerance,fareTolerance,isUnboundedTolerance,toleranceFromSlider,sliderPositionForTolerance,MAX_PEOPLE,SEARCH_LIMIT } from './config.js';
+import { LETTERS,VECTOR_KEYS,FAIRNESS_METRICS,activeFairnessMetric,travelTolerance,fareTolerance,isUnboundedTolerance,toleranceFromSlider,sliderPositionForTolerance,MAX_PEOPLE,SEARCH_LIMIT,HEAT_BANDS } from './config.js';
 import { store } from './store.js';
 import { $,esc,icon,initialsFor,avatarClass,clone,isNum } from './util.js';
 import { t,tp,intNum } from './i18n.js';
@@ -302,6 +302,20 @@ export function setFairness(metric){
   applySettingsToDom();
   scheduleRecompute();
 }
+// One unit indicator at the start of the key; each swatch only needs its
+// threshold, so the row stays compact in either metric.
+function heatBandText(index){
+  const from=HEAT_BANDS[index],to=HEAT_BANDS[index+1];
+  return index>=HEAT_BANDS.length-1?`≥${from}`:`≤${to}`;
+}
+function updateHeatBandLabels(metric){
+  document.querySelectorAll('.band-label[data-band]').forEach(node=>{
+    const index=Number(node.dataset.band);
+    if(Number.isInteger(index)&&index>=0&&index<HEAT_BANDS.length)node.textContent=heatBandText(index);
+  });
+  const unit=$('heatBandUnit');
+  if(unit)unit.textContent=metric==='fare'?'HK$:':t('map.bandMinutes');
+}
 export function updateSettingsLabels(){
   const metric=activeMetric();
   const tolerance=activeTolerance(metric);
@@ -311,6 +325,7 @@ export function updateSettingsLabels(){
   const label=$('toleranceLabel');
   if(label){const key=metric==='fare'?'options.fareTolerance':'options.tolerance';label.dataset.i18n=key;label.textContent=t(key);}
   document.querySelectorAll('#fairnessToggle [data-fairness]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.fairness===metric)));
+  updateHeatBandLabels(metric);
   $('includeHeadway').checked=store.settings.includeHeadway!==false;
   store.settings.vectors=normalizeVectors(store.settings.vectors);
   VECTOR_KEYS.forEach(key=>{const label=$(`vec-${key}-val`);if(label)label.textContent=vectorLabel(store.settings.vectors[key]);});

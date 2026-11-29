@@ -202,5 +202,6 @@
   "legal.title": "Thông tin pháp lý và dự án",
   "results.noFitLightRail": "Không có khu vực chỉ dùng xe điện nhẹ phù hợp với dung sai này. Hãy bật chế độ khác hoặc tăng dung sai.",
   "results.noFitFerry": "Không có khu vực chỉ dùng phà phù hợp với dung sai này. Hãy bật chế độ khác hoặc tăng dung sai.",
-  "search.calculating": "Đang tìm khu vực công bằng…"
+  "search.calculating": "Đang tìm khu vực công bằng…",
+  "map.bandMinutes": "Phút:"
 }
