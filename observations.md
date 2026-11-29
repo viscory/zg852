@@ -1,3 +1,6 @@
+## 2026-11-29T14:52Z — Pushed absolute heat bands and compact map key
+- Committed implementation as bb5aafe and observations as fbcddb5; pushed main (6b6a483..fbcddb5). git rev-list --left-right --count main...origin/main = 0 0.
+- CI run 46275116551 started on the push (in progress at check time). Full suite was green locally (221/221) and npm run lint passed before the push. Only untracked QA artefacts remain in the worktree.
 ## 2026-11-29T13:00Z — Map key made compact and fare-explicit
 - Feedback: the key gave no fare indication and was too verbose. Shortened six i18n values across FALLBACK and all 15 catalogues plus no-JS literals: map.fairArea/en = "Fair areas: travel time", map.fairFare/en = "Fair areas: fares (HK$)", map.routeKeyHelp = "Colour = person · line = mode", map.vectorKey = "Interests: informational only", map.pinKey = "Tap pin, then map", map.recenterKey = "Recenter: listed routes, even undrawn, + selection" (keeps the undrawn-routes disclosure). Fare mode now labels its bands with HK$ ranges and the header with the currency.
 - Removed the redundant data-derived #legendFareScale from markup, ui.js and CSS; fareHeatMax remains for its own unit tests. Bumped SW cache v95 -> v98 across the session as cached copy changed (both config/constants.json and static/sw.js).
