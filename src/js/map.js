@@ -4,13 +4,13 @@ import 'leaflet/dist/leaflet.css';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { ACCENT,PERSON_COLORS,HEAT_COLORS,CELL_SIZE,WALK_SPEED_KMH,WALK_DETOUR,RANKING_WEIGHTS,TAP_SNAP_RADIUS } from './config.js';
 import { store } from './store.js';
-import { heatValue,heatRatio } from './model.js';
+import { heatValue,heatBucket } from './model.js';
 import { $,esc,clamp,isNum,icon,initialsFor,avatarClass,haversine } from './util.js';
 import { t,intNum,minuteText } from './i18n.js';
 import { cellTopNames,cellRatings,cellVector,cellCount,cellPreference,overallRating } from './vectors.js';
 import { prepareRoutes,legLabel,shownMinutes,fareMarkup,money,cellToResult,interchangeWaitText,walkBudget } from './routing.js';
 import { routeLink,mtrLineCode,districtFor } from './data.js';
-import { fareHeatMax,fareSummary } from './fares.js';
+import { fareSummary } from './fares.js';
 import { displayName,saveSelection } from './state.js';
 import { isMobileLayout,showMobileRoute } from './mobile.js';
 import { markSelectedResult,setPinOrigin,setLabel,setSidebarFace,showPointNotice,clearPointNotice,applyUnboundedUi } from './ui.js';
@@ -233,30 +233,16 @@ function magneticCell(latlng){
   });
   return best;
 }
-// `ceiling` is the top of the colour scale: the travel budget in bounded mode,
-// the slowest visible cell in Unlimited (where no budget applies), or the fare
-// snapshot max in Fare mode. The mapping itself is logarithmic (model.js), so
-// short trips still separate into distinct swatches.
-export function heatColor(cell,ceiling,metric='time'){
-  const value=heatValue(cell,metric);
-  // Labels show whole minutes, so colour the number the user actually sees.
-  const shown=metric==='fare'?value:Math.round(value);
-  const ratio=heatRatio(shown,ceiling);
-  return HEAT_COLORS[Math.max(0,Math.min(HEAT_COLORS.length-1,Math.round(ratio*(HEAT_COLORS.length-1))))];
+// Colour is an absolute band, not a scale relative to the current result set:
+// the same fare or time range always gets the same swatch. Labels show whole
+// minutes, so colour the number the user actually sees.
+export function heatColor(cell,metric='time'){
+  return HEAT_COLORS[heatBucket(heatValue(cell,metric),metric)];
 }
-function timeHeatCeiling(cap){
-  if(Number.isFinite(cap))return Math.max(cap,1);
-  // Unlimited mode has no travel cap, so scale to the slowest cell on screen.
-  // That way even a very long journey still gets its own step on the palette.
-  let top=1;
-  for(const cell of store.cloudCells)top=Math.max(top,heatValue(cell,'time'));
-  return Math.ceil(top);
-}
-export function drawCloud(cap){
+export function drawCloud(){
   hideTooltip();
   cloudLayer.clearLayers();
   const metric=store.settings.fairness==='fare'?'fare':'time';
-  const ceiling=metric==='fare'?fareHeatMax():timeHeatCeiling(cap);
   // Unlimited still shows the ranked areas as a visual reference, but the
   // rectangles must not swallow map clicks: every point is pickable there.
   const referenceOnly=store.unbounded;
@@ -266,7 +252,7 @@ export function drawCloud(cap){
   // rectangles would otherwise sit between the sidebar and the results list.
   const entries=[];
   store.cloudCells.forEach(c=>{
-    const lat0=c.cy*CELL_SIZE,lon0=c.cx*CELL_SIZE,color=heatColor(c,ceiling,metric);
+    const lat0=c.cy*CELL_SIZE,lon0=c.cx*CELL_SIZE,color=heatColor(c,metric);
     const rect=L.rectangle([[lat0,lon0],[lat0+CELL_SIZE,lon0+CELL_SIZE]],{color,weight:0,fillColor:color,fillOpacity:.34,interactive:!referenceOnly,className:referenceOnly?'heat-cell heat-cell-reference':'heat-cell'});
     if(!referenceOnly){
       rect.on('mouseover',e=>scheduleCellTooltip(c,e.originalEvent));
@@ -283,6 +269,7 @@ export function drawCloud(cap){
     const fareLabel=metric==='fare'&&isNum(c.maxFare)?`, ${money(c.maxFare)}`:'';
     cellNode.setAttribute('aria-label',`${t('map.areaTitle')}: ${minuteText(c.slowest)}${fareLabel}`);
     cellNode.setAttribute('data-heat-cell','');
+    cellNode.setAttribute('data-heat-band',String(heatBucket(heatValue(c,metric),metric)));
     if(metric==='fare'&&isNum(c.maxFare))cellNode.setAttribute('data-max-fare',String(c.maxFare));
     entries.push({c,node:cellNode});
   });

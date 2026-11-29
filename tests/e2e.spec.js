@@ -688,7 +688,7 @@ test('pin mode shows the active person and can be cancelled', async ({ page }) =
   await expect(page.locator('#pinBanner')).toBeVisible();
   await expect(page.locator('#pinAvatar')).toHaveText('PA');
   await expect(page.locator('#pinLabel')).toHaveText('Pinning Person A');
-  await expect(page.locator('.legend .pin-key')).toContainText('Pin: tap pin, then tap map');
+  await expect(page.locator('.legend .pin-key')).toContainText(EN_CATALOGUE['map.pinKey']);
 
   await page.locator('#cancelPin').click();
   await expect(page.locator('#map')).not.toHaveClass(/pinning/);
@@ -710,6 +710,16 @@ test('search results draw a discrete red heatmap instead of a gradient', async (
   expect(fills.every(fill => HEAT_COLORS.includes(fill))).toBe(true);
   await expect(page.locator('.legend .swatch.h1')).toBeVisible();
   await expect(page.locator('.legend .swatch.h6')).toBeVisible();
+});
+
+test('each heat swatch is labelled with an absolute time or fare band', async ({ page }) => {
+  await page.locator('#go').click();
+  await expect.poll(() => page.locator('path.heat-cell').count()).toBeGreaterThan(0);
+  await expect(page.locator('.band-label')).toHaveText(['<10 min', '10–20 min', '20–30 min', '30–40 min', '40–50 min', '≥50 min']);
+
+  await page.locator('#fairnessToggle [data-fairness="fare"]').click();
+  await expect.poll(() => page.locator('path.heat-cell').count()).toBeGreaterThan(0);
+  await expect(page.locator('.band-label')).toHaveText(['<HK$10', '10–HK$20', '20–HK$30', '30–HK$40', '40–HK$50', '≥HK$50']);
 });
 
 test('named people, Photon addresses and tolerance cloud work', async ({ page }) => {

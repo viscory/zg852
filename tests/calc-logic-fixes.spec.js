@@ -71,20 +71,21 @@ test('walk limit is metric-driven: unlimited in Time, 30 minutes in Fare', async
   await expect(page.locator('#pointBanner')).toBeVisible();
 });
 
-// The heat palette is logarithmic: short trips spread across swatches instead
-// of collapsing into the darkest bucket, while the endpoints stay pinned.
-test('heat colour ratios follow a logarithmic scale', async () => {
-  const { heatRatio } = await loadSourceModule('model.js');
-  // The app now derives the ceiling from the cells it draws; this test only
-  // checks the mapping itself against a finite demonstration ceiling.
-  const ceiling = 150;
-  expect(heatRatio(15, ceiling)).toBeCloseTo(Math.log1p(15) / Math.log1p(ceiling), 10);
-  expect(heatRatio(15, ceiling)).toBeGreaterThan(15 / ceiling); // not linear
-  expect(heatRatio(0, ceiling)).toBe(0);
-  expect(heatRatio(ceiling, ceiling)).toBe(1);
-  expect(heatRatio(ceiling * 2, ceiling)).toBe(1);
-  const swatches = [10, 20, 40, 80, ceiling].map(minutes => Math.round(heatRatio(minutes, ceiling) * 5));
-  expect(new Set(swatches).size).toBeGreaterThan(3);
+// Heat colours are absolute bands: a value always maps to the same swatch,
+// independent of the other cells on screen or the active tolerance.
+test('heat colours use fixed absolute bands', async () => {
+  const { heatBucket } = await loadSourceModule('model.js');
+  expect(heatBucket(0, 'time')).toBe(0);
+  expect(heatBucket(9, 'time')).toBe(0);
+  expect(heatBucket(10, 'time')).toBe(1);
+  expect(heatBucket(19, 'time')).toBe(1);
+  expect(heatBucket(20, 'time')).toBe(2);
+  expect(heatBucket(50, 'time')).toBe(5);
+  expect(heatBucket(200, 'time')).toBe(5); // final band is open-ended
+  expect(heatBucket(9.9, 'fare')).toBe(0);
+  expect(heatBucket(10, 'fare')).toBe(1);
+  expect(heatBucket(49.9, 'fare')).toBe(4);
+  expect(heatBucket(50, 'fare')).toBe(5);
 });
 
 // No travel cap: areas whose journeys run past any finite comparison ceiling

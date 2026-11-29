@@ -1,13 +1,12 @@
-import { LETTERS,VECTOR_KEYS,FAIRNESS_METRICS,activeFairnessMetric,travelTolerance,fareTolerance,isUnboundedTolerance,toleranceFromSlider,sliderPositionForTolerance,MAX_PEOPLE,SEARCH_LIMIT } from './config.js';
+import { LETTERS,VECTOR_KEYS,FAIRNESS_METRICS,activeFairnessMetric,travelTolerance,fareTolerance,isUnboundedTolerance,toleranceFromSlider,sliderPositionForTolerance,MAX_PEOPLE,SEARCH_LIMIT,HEAT_BANDS } from './config.js';
 import { store } from './store.js';
 import { $,esc,icon,initialsFor,avatarClass,clone,isNum } from './util.js';
-import { t,tp,intNum } from './i18n.js';
+import { t,tp,intNum,num,minuteText } from './i18n.js';
 import { normalizeVectors,vectorLabel,betaVectorsEnabled } from './vectors.js';
 import { syncScrollShadows } from './scroll.js';
 import { searchPlaces,districtFor } from './data.js';
 import { dedupePlaces,normLabel,photonSearch } from './search.js';
 import { fareMarkup,money } from './routing.js';
-import { fareHeatMax } from './fares.js';
 import { displayName,save,saveDirectory,profileFromPerson,profileLabel,profileDistrict } from './state.js';
 import { scheduleRecompute } from './engine.js';
 import { hideTooltip,clearMapOutput,selectResult } from './map.js';
@@ -303,6 +302,21 @@ export function setFairness(metric){
   applySettingsToDom();
   scheduleRecompute();
 }
+// Each swatch owns one absolute band. Labels are generated from the shared
+// bounds so they follow the active locale's number/currency formatting without
+// adding translatable copy.
+function heatBandText(index,metric){
+  const from=HEAT_BANDS[index],to=HEAT_BANDS[index+1];
+  if(index===0)return metric==='fare'?`<${money(to)}`:`<${minuteText(to)}`;
+  if(index>=HEAT_BANDS.length-1)return metric==='fare'?`≥${money(from)}`:`≥${minuteText(from)}`;
+  return metric==='fare'?`${num(from)}–${money(to)}`:`${intNum(from)}–${intNum(to)} ${tp('unit.min',to)}`;
+}
+export function updateHeatBandLabels(metric=activeMetric()){
+  document.querySelectorAll('.band-label[data-band]').forEach(node=>{
+    const index=Number(node.dataset.band);
+    if(Number.isInteger(index)&&index>=0&&index<HEAT_BANDS.length)node.textContent=heatBandText(index,metric);
+  });
+}
 export function updateSettingsLabels(){
   const metric=activeMetric();
   const tolerance=activeTolerance(metric);
@@ -314,11 +328,7 @@ export function updateSettingsLabels(){
   document.querySelectorAll('#fairnessToggle [data-fairness]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.fairness===metric)));
   const legend=$('legendFairText');
   if(legend){const key=metric==='fare'?'map.fairFare':'map.fairArea';legend.dataset.i18n=key;legend.textContent=t(key);}
-  const scale=$('legendFareScale');
-  if(scale){
-    scale.hidden=metric!=='fare';
-    if(metric==='fare')scale.textContent=`${money(0)}–${money(fareHeatMax())}`;
-  }
+  updateHeatBandLabels(metric);
   $('includeHeadway').checked=store.settings.includeHeadway!==false;
   store.settings.vectors=normalizeVectors(store.settings.vectors);
   VECTOR_KEYS.forEach(key=>{const label=$(`vec-${key}-val`);if(label)label.textContent=vectorLabel(store.settings.vectors[key]);});

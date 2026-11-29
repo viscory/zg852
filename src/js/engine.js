@@ -165,7 +165,7 @@ export async function compute(reveal=false,token=null){
     return;
   }
   renderResults(store.activePeople);
-  drawOrigins(store.activePeople);drawCloud(currentTravelCap());applySelection(store.activePeople);
+  drawOrigins(store.activePeople);drawCloud();applySelection(store.activePeople);
   // The fare legend prints the scale derived from the drawn cells, so refresh
   // it after every search rather than only on the metric toggle.
   updateSettingsLabels();
@@ -232,7 +232,7 @@ export function rerender(){
   // Keep cards (and any in-progress input) in place; refresh their translated
   // labels in place instead of rebuilding them.
   refreshTranslatedNames();
-  if(store.results.length){renderResults(store.activePeople);drawOrigins(store.activePeople);drawCloud(currentTravelCap());applySelection(store.activePeople);}
+  if(store.results.length){renderResults(store.activePeople);drawOrigins(store.activePeople);drawCloud();applySelection(store.activePeople);}
   else renderEmpty();
   renderDirectoryList();
 }

@@ -265,7 +265,8 @@ test('process copy describes the real headway weighting and its fallback', async
 
 // The legend must match what recenterMap() actually fits (all listed areas).
 test('recenter legend discloses that undrawn listed routes are included', () => {
-  expect(en['map.recenterKey']).toContain('including ones not currently drawn');
+  expect(en['map.recenterKey']).toContain('listed routes');
+  expect(en['map.recenterKey']).toContain('undrawn');
   for (const [file, data] of catalogues()) {
     expect(data['map.recenterKey'], `${file} recenter copy`).toBeTruthy();
     if (file !== 'en.json') expect(data['map.recenterKey']).not.toBe(en['map.recenterKey']);

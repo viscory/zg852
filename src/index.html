@@ -171,16 +171,16 @@
       </button>
       <div class="disclosure-body" id="legendBody">
         <div class="legend-body">
-        <div class="cloud-key"><span class="swatch h6"></span><span class="swatch h5"></span><span class="swatch h4"></span><span class="swatch h3"></span><span class="swatch h2"></span><span class="swatch h1"></span> <span id="legendFairText" data-i18n="map.fairArea">Fair area, darker means shorter travel time</span><span class="fare-scale" id="legendFareScale" hidden></span></div>
+        <div class="cloud-key"><span class="heat-bands"><span class="heat-band"><span class="swatch h1"></span><span class="band-label" data-band="0">&lt;10 min</span></span><span class="heat-band"><span class="swatch h2"></span><span class="band-label" data-band="1">10–20 min</span></span><span class="heat-band"><span class="swatch h3"></span><span class="band-label" data-band="2">20–30 min</span></span><span class="heat-band"><span class="swatch h4"></span><span class="band-label" data-band="3">30–40 min</span></span><span class="heat-band"><span class="swatch h5"></span><span class="band-label" data-band="4">40–50 min</span></span><span class="heat-band"><span class="swatch h6"></span><span class="band-label" data-band="5">≥50 min</span></span></span> <span id="legendFairText" data-i18n="map.fairArea">Fair areas: travel time</span></div>
         <div class="route-key">
-          <span data-i18n="map.routeKey">Route key</span><span class="route-key-help" data-i18n="map.routeKeyHelp">Colour = person · dotted walk, dashed bus, solid rail, ferry and light rail</span>
+          <span data-i18n="map.routeKey">Route key</span><span class="route-key-help" data-i18n="map.routeKeyHelp">Colour = person · line = mode</span>
           <span class="key-line route-walk"></span><span data-i18n="map.walkKey">Walk</span>
           <span class="key-line route-rail"></span><span data-i18n="map.railKey">MTR</span>
           <span class="key-line route-bus"></span><span data-i18n="map.busKey">Bus</span>
         </div>
-        <div class="vector-key" id="legendVectorKey" hidden><span class="icon icon-landmark" aria-hidden="true"></span><span data-i18n="map.vectorKey">Interests: ratings only; preferences do not change ranking</span></div>
-        <div class="pin-key"><span class="icon icon-map-pin" aria-hidden="true"></span><span data-i18n="map.pinKey">Pin: tap pin, then tap map</span></div>
-        <div class="recenter-key"><span class="icon icon-scan" aria-hidden="true"></span><span data-i18n="map.recenterKey">Recenter fits the listed area routes (including ones not currently drawn) and the selected point</span></div>
+        <div class="vector-key" id="legendVectorKey" hidden><span class="icon icon-landmark" aria-hidden="true"></span><span data-i18n="map.vectorKey">Interests: informational only</span></div>
+        <div class="pin-key"><span class="icon icon-map-pin" aria-hidden="true"></span><span data-i18n="map.pinKey">Tap pin, then map</span></div>
+        <div class="recenter-key"><span class="icon icon-scan" aria-hidden="true"></span><span data-i18n="map.recenterKey">Recenter: listed routes, even undrawn, + selection</span></div>
         </div>
       </div>
     </div>

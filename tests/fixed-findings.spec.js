@@ -86,17 +86,13 @@ test('fare heat scale follows displayed fares, not an unpublished Airport Expres
   // it must not push every ordinary HK$4-16 cell into one swatch.
   expect(displayedTop).toBeLessThan(publishedTop);
 
-  await expect(page.locator('#legendFareScale')).toBeVisible();
-  await expect(page.locator('#legendFareScale')).toHaveText(`HK$0–HK$${displayedTop}`);
-
   const { HEAT_COLORS } = await loadSourceModule('config.js');
-  const { heatRatio } = await loadSourceModule('model.js');
+  const { heatBucket } = await loadSourceModule('model.js');
   const fills = new Set();
   for (const cell of cells) {
     expect(Number.isFinite(cell.fare) && cell.fare >= 0).toBe(true);
-    // Colours follow the shared logarithmic mapping on the displayed scale.
-    const ratio = heatRatio(cell.fare, displayedTop);
-    expect(cell.fill).toBe(HEAT_COLORS[Math.round(ratio * (HEAT_COLORS.length - 1))]);
+    // Colours follow the absolute HK$ bands, not a relative scale.
+    expect(cell.fill).toBe(HEAT_COLORS[heatBucket(cell.fare, 'fare')]);
     fills.add(cell.fill);
   }
   expect(fills.size).toBeGreaterThan(1);

@@ -92,6 +92,7 @@
     "tolerancePercentScale": 100,
     "toleranceLinearEndPercent": 100,
     "fareHeatFallbackMax": 25,
+    "heatBands": [0, 10, 20, 30, 40, 50],
     "vectorBonusMinutes": 6,
     "recomputeDelayMs": 500,
     "nodeKinds": {
@@ -228,7 +229,7 @@
     "minFareFallback": 25
   },
   "sw": {
-    "cacheVersion": 94,
+    "cacheVersion": 98,
     "assets": [
       "./index.html",
       "./app.js",
