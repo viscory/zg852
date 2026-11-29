@@ -1,3 +1,7 @@
+## 2026-11-29T16:00Z — Further map-key simplification
+- Band labels are now threshold-only (<10, <20, <30, <40, <50, ≥50) with no per-range text and no metric header; the same labels serve time and fare modes. Removed map.fairArea, map.fairFare and map.pinKey from FALLBACK and all 15 catalogues plus their no-JS literals; map.recenterKey survives as the recenter button tooltip, so the undrawn-routes disclosure is still available without a map-key row.
+- Route key is now two lines: heading plus "Colour = person · line = mode", then Walk/MTR/Bus line samples on one nowrap line. Pin and recenter rows removed from the key entirely. CSS updated (364x105 px key vs 364x201 px previously; screenshot /tmp/opencode/qa/key-minimal.png).
+- SW cache bumped v98 -> v99 in static/sw.js and config/constants.json. Tests updated to stop asserting removed copy and to check the recenter tooltip instead; npm run lint green, full npm test 221/221 against built public/.
 ## 2026-11-29T14:52Z — Pushed absolute heat bands and compact map key
 - Committed implementation as bb5aafe and observations as fbcddb5; pushed main (6b6a483..fbcddb5). git rev-list --left-right --count main...origin/main = 0 0.
 - CI run 46275116551 started on the push (in progress at check time). Full suite was green locally (221/221) and npm run lint passed before the push. Only untracked QA artefacts remain in the worktree.
