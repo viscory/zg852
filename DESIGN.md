@@ -13,7 +13,7 @@ This section is the truth for the current build. Everything below it is history,
 - The empty state uses `#goPlan`.
 - The results count reads "Top {count} areas": only seven result rows are listed while up to 600 cells are drawn.
 - Searches have no travel-time cap: journeys may take as long as the reachable network allows. Direct walks are unlimited in Time mode; Fare mode applies a fixed 30-minute walking limit, including to a pinned point.
-- Heat colours use a logarithmic scale: against the slowest visible cell for time, and against the largest displayed fare in Fare mode.
+- Heat colours use six fixed absolute bands (0/10/20/30/40/50 whole minutes or HK$), independent of the other cells on screen: green for the shortest/cheapest band, through lime, amber, orange and red to dark red for 50+ minutes or HK$. Time colours follow the slowest trip; Fare colours follow the highest fare.
 
 ## History — superseded
 

@@ -700,7 +700,7 @@ test('pin mode shows the active person and can be cancelled', async ({ page }) =
   await expect(page.locator('#pinBanner')).toBeHidden();
 });
 
-test('search results draw a discrete red heatmap instead of a gradient', async ({ page }) => {
+test('search results draw a discrete banded heatmap instead of a gradient', async ({ page }) => {
   await page.locator('#go').click();
   await expect.poll(() => page.locator('path.heat-cell').count()).toBeGreaterThan(0);
   const fills = await page.locator('path.heat-cell').evaluateAll(els => [...new Set(els.map(el => el.getAttribute('fill')))]);

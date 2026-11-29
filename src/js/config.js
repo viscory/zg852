@@ -8,7 +8,8 @@ const bands=rows=>rows.map(([limit,fare])=>[decodeInfinity(limit),fare]);
 
 export const ACCENT='#C8102E';
 export const PERSON_COLORS=['#F97316','#0E7490','#7C3AED','#B45309','#0F766E','#BE185D','#0891B2','#4D7C0F'];
-export const HEAT_COLORS=['#4C0519','#9F1239','#E11D48','#F97316','#FACC15','#FDE68A'];
+// Green (short/cheap) through amber and red to dark red (long/expensive).
+export const HEAT_COLORS=['#16A34A','#84CC16','#EAB308','#F97316','#DC2626','#7F1D1D'];
 // Fixed lower bounds of the six colour bands (HK$ for fare, whole minutes for
 // time). Display only: ranking and filters never read these bounds.
 export const HEAT_BANDS=C.runtime.heatBands;
