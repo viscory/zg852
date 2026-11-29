@@ -144,7 +144,7 @@ test('recenter keeps route lines visible and leaves start inputs unchanged', asy
   await page.locator('.map-recenter-control .map-recenter').click();
   await expect.poll(visible).toBe(true);
   expect(await page.locator('.start-input').evaluateAll(els => els.map(el => el.value))).toEqual(starts);
-  await expect(page.locator('.legend .recenter-key')).toHaveText(en['map.recenterKey']);
+  await expect(page.locator('.map-recenter')).toHaveAttribute('data-i18n-tooltip', 'map.recenterKey');
 });
 
 // The walk tolerance value is gone: no slider, no persisted field, and old

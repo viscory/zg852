@@ -89,7 +89,7 @@ export function createMap(){
       button.innerHTML=icon('centre');
       setLabel(button,'Recenter map');
       button.setAttribute('data-i18n-aria-label','map.recenter');
-      button.setAttribute('data-i18n-tooltip','map.recenter');
+      button.setAttribute('data-i18n-tooltip','map.recenterKey');
       L.DomEvent.disableClickPropagation(button);
       L.DomEvent.on(button,'click',event=>{L.DomEvent.preventDefault(event);recenterMap();});
       return container;

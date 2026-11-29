@@ -116,7 +116,8 @@ test.describe('coarse-pointer adaptive deck', () => {
       expect(info.legend).not.toBe('none');
       expect(info.attributionText).toContain('OpenStreetMap contributors');
       expect(info.attributionText).toContain('OpenFreeMap');
-      expect(info.legendText).toContain('Fair area');
+      expect(info.legendText).toContain('<10');
+      expect(info.legendText).toContain('Route key');
     }
   });
 

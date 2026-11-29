@@ -58,7 +58,7 @@ test('copy states the real targets, floors and diagnostics export', async ({ pag
 test('no-JavaScript fallback copy matches the English catalogue', async ({ page }) => {
   const en = await (await page.request.get('i18n/en.json')).json();
   const html = await (await page.request.get('/')).text();
-  for (const key of ['map.areaHint', 'map.vectorKey', 'map.recenterKey', 'options.interestsHelp', 'beta.diagnosticsHelp', 'results.fareNote', 'results.walkPreference']) {
+  for (const key of ['map.areaHint', 'map.vectorKey', 'options.interestsHelp', 'beta.diagnosticsHelp', 'results.fareNote', 'results.walkPreference']) {
     expect(html, `${key} must appear verbatim in the fallback page`).toContain(en[key]);
   }
   // The byte-for-byte per-key comparison in the test below already fails on

@@ -279,7 +279,7 @@ test.describe('narrow fine-pointer desktops use the adaptive deck', () => {
     expect(label.scrollHeight).toBeLessThanOrEqual(label.clientHeight + 1);
 
     await page.locator('#mobileTabbar [data-mobile-view="map"]').click();
-    const keyDisplays = await page.evaluate(() => ['.legend .route-key', '.legend .pin-key', '.legend .recenter-key']
+    const keyDisplays = await page.evaluate(() => ['.legend .cloud-key', '.legend .route-key']
       .map(selector => getComputedStyle(document.querySelector(selector)).display));
     expect(keyDisplays.every(display => display !== 'none')).toBe(true);
   });

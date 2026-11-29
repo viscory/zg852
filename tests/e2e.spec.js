@@ -688,7 +688,6 @@ test('pin mode shows the active person and can be cancelled', async ({ page }) =
   await expect(page.locator('#pinBanner')).toBeVisible();
   await expect(page.locator('#pinAvatar')).toHaveText('PA');
   await expect(page.locator('#pinLabel')).toHaveText('Pinning Person A');
-  await expect(page.locator('.legend .pin-key')).toContainText(EN_CATALOGUE['map.pinKey']);
 
   await page.locator('#cancelPin').click();
   await expect(page.locator('#map')).not.toHaveClass(/pinning/);
@@ -712,14 +711,15 @@ test('search results draw a discrete red heatmap instead of a gradient', async (
   await expect(page.locator('.legend .swatch.h6')).toBeVisible();
 });
 
-test('each heat swatch is labelled with an absolute time or fare band', async ({ page }) => {
+test('heat swatches carry the simple absolute thresholds', async ({ page }) => {
   await page.locator('#go').click();
   await expect.poll(() => page.locator('path.heat-cell').count()).toBeGreaterThan(0);
-  await expect(page.locator('.band-label')).toHaveText(['<10 min', '10–20 min', '20–30 min', '30–40 min', '40–50 min', '≥50 min']);
+  const expected = ['<10', '<20', '<30', '<40', '<50', '≥50'];
+  await expect(page.locator('.band-label')).toHaveText(expected);
 
   await page.locator('#fairnessToggle [data-fairness="fare"]').click();
   await expect.poll(() => page.locator('path.heat-cell').count()).toBeGreaterThan(0);
-  await expect(page.locator('.band-label')).toHaveText(['<HK$10', '10–HK$20', '20–HK$30', '30–HK$40', '40–HK$50', '≥HK$50']);
+  await expect(page.locator('.band-label')).toHaveText(expected);
 });
 
 test('named people, Photon addresses and tolerance cloud work', async ({ page }) => {
@@ -1356,8 +1356,6 @@ test('mobile tabs show one job at a time and keep the map key usable', async ({ 
   await expect(page.locator('#legendToggle')).toHaveAttribute('aria-expanded', 'true');
   await expect(page.locator('.legend .cloud-key')).toBeVisible();
   await expect(page.locator('.legend .route-key')).toBeVisible();
-  await expect(page.locator('.legend .pin-key')).toBeVisible();
-  await expect(page.locator('.legend .recenter-key')).toBeVisible();
 });
 
 

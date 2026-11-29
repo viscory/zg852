@@ -72,13 +72,13 @@ test('the tolerance slider is linear to 100%, logarithmic to 300%, then Unlimite
 test('the Fairness toggle switches labels and legend without losing each tolerance', async ({ page }) => {
   await expect(page.locator('#fairnessToggle [data-fairness="time"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#tolval')).toHaveText('10%');
-  await expect(page.locator('#legendFairText')).toHaveText(en['map.fairArea']);
+  await expect(page.locator('.band-label').first()).toHaveText('<10');
 
   await page.locator('#fairnessToggle [data-fairness="fare"]').click();
   await expect(page.locator('#fairnessToggle [data-fairness="fare"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#toleranceLabel')).toHaveText(en['options.fareTolerance']);
   await expect(page.locator('#tolval')).toHaveText('25%');
-  await expect(page.locator('#legendFairText')).toHaveText(en['map.fairFare']);
+  await expect(page.locator('.band-label').first()).toHaveText('<10');
 
   await setTolerance(page, await sliderPosition(0.40));
   await expect(page.locator('#tolval')).toHaveText('40%');
@@ -94,7 +94,7 @@ test('fare mode ranks results by the displayed fare spread', async ({ page }) =>
   await page.locator('#go').click();
   await expect.poll(() => page.locator('.result-row').count()).toBeGreaterThan(0);
   await expect.poll(() => page.locator('path.heat-cell').count()).toBeGreaterThan(0);
-  await expect(page.locator('#legendFairText')).toHaveText(en['map.fairFare']);
+  await expect(page.locator('.band-label').first()).toHaveText('<10');
 
   const spreads = await page.locator('.result-row').evaluateAll(rows => rows.map(row => {
     const label = row.querySelector('.result-times > span')?.textContent || '';
