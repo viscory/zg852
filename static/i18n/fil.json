@@ -117,6 +117,7 @@
   "map.areaTitle": "Lugar ng pagpupulong",
   "map.searchFirst": "Maghanap muna ng patas na lugar bago pumili ng punto.",
   "map.areaHint": "I-tap ang may kulay na lugar para makita ang ruta.",
+  "map.heatHint": "Kulay = pinakamahabang biyahe · i-tap ang parisukat para sa mga hintuan.",
   "map.cellTitle": "Pagkakaangkop ng interes sa lugar",
   "share.title": "Ibahagi ang senaryo",
   "share.copied": "Nakopya ang link",

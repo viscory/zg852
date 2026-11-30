@@ -117,6 +117,7 @@
   "map.areaTitle": "会面地点",
   "map.searchFirst": "请先查找公平区域，再选择地点。",
   "map.areaHint": "点按阴影区域以查看路线。",
+  "map.heatHint": "颜色代表所有人中最长的一段旅程 · 点按方格查看车站。",
   "map.cellTitle": "区域兴趣契合度",
   "share.title": "分享情境",
   "share.copied": "分享链接已复制",

@@ -117,6 +117,7 @@
   "map.areaTitle": "待ち合わせ場所",
   "map.searchFirst": "地点を選ぶ前に公平なエリアを検索してください。",
   "map.areaHint": "色付きのエリアをタップするとルートが表示されます。",
+  "map.heatHint": "色は最長の移動時間を示します · 四角をタップすると停留所を表示します。",
   "map.cellTitle": "エリアの興味適合度",
   "share.title": "シナリオを共有",
   "share.copied": "共有リンクをコピーしました",

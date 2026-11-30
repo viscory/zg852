@@ -229,7 +229,7 @@
     "minFareFallback": 25
   },
   "sw": {
-    "cacheVersion": 101,
+    "cacheVersion": 102,
     "assets": [
       "./index.html",
       "./app.js",

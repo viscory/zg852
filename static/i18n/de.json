@@ -117,6 +117,7 @@
   "map.areaTitle": "Treffpunkt",
   "map.searchFirst": "Suchen Sie zuerst nach fairen Orten, bevor Sie einen Punkt wählen.",
   "map.areaHint": "Tippen Sie auf einen schattierten Bereich, um Routen zu sehen.",
+  "map.heatHint": "Farbe = längste Reise · Quadrat antippen, um Haltestellen zu sehen.",
   "map.cellTitle": "Interessenpassung des Gebiets",
   "share.title": "Szenario teilen",
   "share.copied": "Link kopiert",

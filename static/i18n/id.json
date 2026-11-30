@@ -117,6 +117,7 @@
   "map.areaTitle": "Tempat pertemuan",
   "map.searchFirst": "Cari area yang adil dulu sebelum memilih titik.",
   "map.areaHint": "Ketuk area berbayang untuk melihat rute.",
+  "map.heatHint": "Warna = perjalanan terpanjang · ketuk kotak untuk melihat halte.",
   "map.cellTitle": "Kecocokan ketertarikan area",
   "share.title": "Bagikan skenario",
   "share.copied": "Tautan disalin",

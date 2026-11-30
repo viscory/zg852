@@ -117,6 +117,7 @@
   "map.areaTitle": "Điểm gặp mặt",
   "map.searchFirst": "Hãy tìm khu vực công bằng trước khi chọn điểm.",
   "map.areaHint": "Chạm vào vùng được tô để xem tuyến đường.",
+  "map.heatHint": "Màu = hành trình dài nhất · nhấn vào ô để xem các trạm.",
   "map.cellTitle": "Mức phù hợp sở thích của khu vực",
   "share.title": "Chia sẻ kịch bản",
   "share.copied": "Đã sao chép liên kết",

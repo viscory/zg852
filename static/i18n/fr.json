@@ -117,6 +117,7 @@
   "map.areaTitle": "Lieu de rendez-vous",
   "map.searchFirst": "Recherchez d'abord des zones équitables avant de choisir un point.",
   "map.areaHint": "Touchez une zone ombrée pour voir les itinéraires.",
+  "map.heatHint": "Couleur = le trajet le plus long · touchez une case pour voir les arrêts.",
   "map.cellTitle": "Adéquation d'intérêt de la zone",
   "share.title": "Partager le scénario",
   "share.copied": "Lien copié",

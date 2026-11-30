@@ -95,6 +95,45 @@ test('opens on Plan with no map, a reachable CTA and 44px controls', async ({ pa
   expect(metrics.small).toEqual([]);
 });
 
+test('the primary action shows its label instead of a bare magnifier', async ({ page }) => {
+  const label = page.locator('#goLabel');
+  await expect(label).toHaveText(EN_CATALOGUE['options.search']);
+  await expect(page.locator('#go')).toContainText(EN_CATALOGUE['options.search']);
+  const box = await label.boundingBox();
+  expect(box).not.toBeNull();
+  expect(box.width).toBeGreaterThan(40);
+  expect(box.height).toBeGreaterThan(8);
+});
+
+test('the map explains the heat colours before any cell is tapped', async ({ page }) => {
+  await page.locator('#mobileTabbar [data-mobile-view="map"]').click();
+  await expect(page.locator('body')).toHaveAttribute('data-mobile-view', 'map');
+  await expect(page.locator('#heatHint')).toBeVisible();
+  await expect(page.locator('#heatHint')).toHaveText(EN_CATALOGUE['map.heatHint']);
+  // Once the full key is open it explains the colours itself; the hint steps
+  // aside instead of competing with it.
+  await page.locator('#legendToggle').click();
+  await expect(page.locator('#legendToggle')).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('#heatHint')).toBeHidden();
+});
+
+test('result cards show each person travel time and agree with the route detail', async ({ page }) => {
+  await page.locator('#go').click();
+  await waitForSearch(page);
+  const first = page.locator('.result-row').first();
+  const cardTimes = (await first.locator('.person-time').allInnerTexts())
+    .map(text => Number(text.match(/\d+/)?.[0]));
+  expect(cardTimes).toHaveLength(2);
+  expect(cardTimes.every(Number.isFinite)).toBe(true);
+
+  await first.click();
+  await expect(page.locator('body')).toHaveAttribute('data-mobile-view', 'map');
+  await expect.poll(() => page.locator('#steps .route-meta .muted').count()).toBe(2);
+  const detailTimes = (await page.locator('#steps .route-meta .muted').allInnerTexts())
+    .map(text => Number(text.match(/\d+/)?.[0]));
+  expect(detailTimes).toEqual(cardTimes);
+});
+
 test('the three tabs are real destinations and show exactly one job', async ({ page }) => {
   const tabs = page.locator('#mobileTabbar [data-mobile-view]');
   await expect(tabs).toHaveCount(3);

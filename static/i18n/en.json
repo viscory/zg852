@@ -117,6 +117,7 @@
   "map.areaTitle": "Meeting area",
   "map.searchFirst": "Find fair areas before picking a point.",
   "map.areaHint": "Tap a shaded area to see routes.",
+  "map.heatHint": "Colour = longest journey for anyone · tap a square for stops.",
   "map.cellTitle": "Area interest fit",
   "share.title": "Share scenario",
   "share.copied": "Share link copied",

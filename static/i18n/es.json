@@ -117,6 +117,7 @@
   "map.areaTitle": "Punto de encuentro",
   "map.searchFirst": "Busca zonas justas antes de elegir un punto.",
   "map.areaHint": "Toca un área sombreada para ver las rutas.",
+  "map.heatHint": "Color = el viaje más largo · toca una casilla para ver las paradas.",
   "map.cellTitle": "Ajuste de intereses del área",
   "share.title": "Compartir escenario",
   "share.copied": "Enlace copiado",

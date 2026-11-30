@@ -1,7 +1,7 @@
 import { LETTERS,VECTOR_KEYS,FAIRNESS_METRICS,activeFairnessMetric,travelTolerance,fareTolerance,isUnboundedTolerance,toleranceFromSlider,sliderPositionForTolerance,MAX_PEOPLE,SEARCH_LIMIT,HEAT_BANDS } from './config.js';
 import { store } from './store.js';
 import { $,esc,icon,initialsFor,avatarClass,clone,isNum } from './util.js';
-import { t,tp,intNum } from './i18n.js';
+import { t,tp,intNum,minuteText } from './i18n.js';
 import { normalizeVectors,vectorLabel,betaVectorsEnabled } from './vectors.js';
 import { syncScrollShadows } from './scroll.js';
 import { searchPlaces,districtFor } from './data.js';
@@ -439,10 +439,18 @@ function resultTimesMarkup(r){
   const spread=fare?t('results.fareSpread',{value:money(r.fareGap)}):t('results.spread',{value:intNum(r.gap)});
   return `<span class="result-times"><span>${esc(spread)}</span><span>${esc(t('results.longest',{value:intNum(r.slowest)}))}</span></span>`;
 }
+// Spread and longest alone do not tell a first-time user how long each of
+// their friends actually travels. Show the same whole-minute times used by
+// the route detail next to the person letters, on every card.
+function resultPersonTimesMarkup(r){
+  const times=Array.isArray(r.times)?r.times:[];
+  return `<span class="result-person-times">${times.map((time,j)=>`${j?'<span class="person-times-sep" aria-hidden="true">·</span>':''}<span class="person-time">${esc(LETTERS[j]||String(j+1))} ${esc(minuteText(time))}</span>`).join('')}</span>`;
+}
 function resultRowMarkup(r,i,active){
   return `<div role="listitem"><button class="result-row" type="button" data-index="${i}" aria-label="${esc(`${t('results.selectTitle')}: ${r.label}`)}">
     ${resultHeadMarkup(r)}
     ${resultTimesMarkup(r)}
+    ${resultPersonTimesMarkup(r)}
     <span class="result-people">${r.routes.map((route,j)=>resultPersonMarkup(route,j,active)).join('')}</span>
   </button></div>`;
 }

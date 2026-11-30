@@ -168,6 +168,8 @@ input[type=text]:focus-visible{outline:2px solid var(--accent);outline-offset:1p
 .result-head b{font-size:13px}
 .result-head .tag{border:1px solid var(--border);border-radius:var(--r-sm);color:var(--subtle);font-size:11px;padding:1px 4px}
 .result-times{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);font-family:var(--mono);font-variant-numeric:tabular-nums}
+.result-person-times{display:block;margin-top:-2px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.person-times-sep{padding:0 4px;color:var(--subtle)}
 .result-people{display:grid;gap:4px}
 .result-person{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;font-size:12px}
 .result-person .avatar{width:22px;height:22px;font-size:9px}
@@ -313,6 +315,8 @@ input[type=range]{display:block;width:100%;margin:8px 0 0;accent-color:var(--acc
 .leaflet-control .map-recenter:hover{background:var(--danger-bg);color:var(--accent)}
 .leaflet-control .map-recenter .icon{--icon:14px}
 .legend{position:absolute;left:24px;bottom:24px;z-index:var(--z-floating);pointer-events:none;display:grid;gap:0;width:364px;max-width:calc(100vw - 32px);background:var(--elevated);border:1px solid var(--border);border-radius:var(--r-md);padding:8px 12px;font-size:12px;color:var(--muted);box-shadow:0 6px 20px rgba(80,20,20,.08);transition:width .22s ease}
+/* Desktop has the permanently open map key; mobile gets this one-line hint. */
+.heat-hint{display:none}
 .legend-head{display:flex;align-items:center;gap:6px;color:var(--text);font-weight:600;pointer-events:auto}
 .legend-head .icon{color:var(--accent)}
 .legend-body{pointer-events:none;display:grid;gap:6px;width:340px;padding-top:0}
@@ -559,6 +563,8 @@ html[dir="rtl"] .legend{left:auto;right:24px}
   .legend.open .legend-body{padding-bottom:8px}
   .legend-body{width:min(285px,calc(100vw - 108px))}
   body.mobile-route-open .legend{display:none}
+  body[data-mobile-view="map"] .heat-hint{display:block;position:absolute;left:8px;bottom:84px;z-index:var(--z-floating);max-width:calc(100vw - 76px);padding:6px 8px;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--elevated);color:var(--muted);font-size:10px;line-height:1.25;pointer-events:none;box-shadow:0 4px 12px rgba(80,20,20,.08)}
+  .legend.open ~ .heat-hint,body.mobile-route-open .heat-hint{display:none}
   .pin-banner,.point-banner,.point-notice,.unbounded-hint,.search-progress{top:8px;max-width:calc(100% - 24px)}
   .pin-banner{flex-wrap:wrap}
   .point-notice{font-size:12px}
@@ -592,6 +598,8 @@ html[dir="rtl"] .legend{left:auto;right:24px}
   .legal-button.diag-beta .icon{--icon:13px}
   .chips .chip{display:flex;align-items:center;justify-content:center;gap:6px}
   .chips .chip .sr-only{position:static;width:auto;height:auto;margin:0;clip:auto;overflow:visible;white-space:nowrap}
+  /* The primary action must read as a button, not a bare magnifier. */
+  .go .go-text{position:static;width:auto;height:auto;margin:0;clip:auto;overflow:visible;white-space:nowrap}
   .icon-button,.card .icon-button,.locale{width:44px;height:44px}
   .start-row{grid-template-columns:minmax(0,1fr) 44px}
   input[type=range]{height:44px;margin:0;touch-action:pan-y}

@@ -117,6 +117,7 @@
   "map.areaTitle": "만남 장소",
   "map.searchFirst": "지점을 선택하기 전에 공정한 지역을 먼저 찾으세요.",
   "map.areaHint": "음영 처리된 지역을 탭하면 경로가 표시됩니다.",
+  "map.heatHint": "색은 가장 긴 이동 시간을 나타냅니다 · 사각형을 탭하면 정류장을 표시합니다.",
   "map.cellTitle": "지역 관심 적합도",
   "share.title": "시나리오 공유",
   "share.copied": "공유 링크를 복사했습니다",
